@@ -1,31 +1,24 @@
-import React from "react";
-import { Text, View, ActivityIndicator } from "react-native";
-import styles from "./styles";
-import { Colors } from "../../Utils";
+import React from 'react';
+import { Text, View, ActivityIndicator } from 'react-native';
+import styles from './styles';
 
 const Loader = ({ loader }) => {
-  if (loader === true) {
-    return (
-      <View
-        style={{
-          justifyContent: "center",
-          alignSelf: "center",
-          backgroundColor: Colors?.BLACKTRANSPARENT2,
-          width: "100%",
-          height: "100%",
-          position: "absolute",
-          zIndex: 1,
-        }}
-      >
+  if (!loader) {
+    return null;
+  }
+
+  return (
+    <View style={styles.overlay} pointerEvents="none">
+      <View style={styles.card}>
         <ActivityIndicator
           animating={loader}
-          color={"#fff"}
-          size={"large"}
-          hidesWhenStopped={true}
+          color={styles.spinner.color}
+          size="small"
         />
+        <Text style={styles.text}>Please wait…</Text>
       </View>
-    );
-  } else return null;
+    </View>
+  );
 };
 
 export default Loader;

@@ -9,6 +9,8 @@ import {
   Modal,
   Image,
   BackHandler,
+  ActivityIndicator,
+  Share,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 // import SyntaxHighlighter from 'react-native-syntax-highlighter';
@@ -26,6 +28,7 @@ const MCQ = props => {
   const flatListRef = useRef();
   const theme = useTheme()?.colors;
   const [mcqData, setMCQData] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
   const [time, setTime] = useState(250);
   const [sec, setSec] = useState();
   const timerRef = React.useRef(time);
@@ -37,6 +40,19 @@ const MCQ = props => {
     photo: '',
     name: '',
   });
+
+  const handleViewResults = () => {
+    setTestComplete(false);
+  };
+
+  const handleChallengeFriends = async () => {
+    try {
+      await Share.share({
+        message:
+          'I just completed the C Programming MCQ quiz in the CodeVerse app! Try it out and see if you can beat my score.',
+      });
+    } catch (e) {}
+  };
 
   const TestCompleteModal = () => {
     return (
@@ -127,13 +143,21 @@ const MCQ = props => {
             marginBottom: 10,
           }}
         >
-          <MainButton buttonWidth={'45%'} title="View Results" />
+          <MainButton
+            buttonWidth={'45%'}
+            title="View Results"
+            mainButtonPress={handleViewResults}
+          />
 
-          <MainButton buttonWidth={'45%'} title="Challenge Friends" />
+          <MainButton
+            buttonWidth={'45%'}
+            title="Challenge Friends"
+            mainButtonPress={handleChallengeFriends}
+          />
         </View>
 
         <Text
-          onPress={() => skipLogin()}
+          onPress={() => setTestComplete(false)}
           style={{
             color: Colors?.GREY,
             alignSelf: 'center',
@@ -295,17 +319,27 @@ const MCQ = props => {
           {item?.question}
         </Text>
 
-        {item?.code !== '' &&
-        item?.code !== undefined &&
-        item?.code !== null ? (
-          <SyntaxHighlighter
-            fontSize={14}
-            language="c"
-            style={atomOneDark}
-            highlighter={'hljs'}
+        {item?.code ? (
+          <View
+            style={{
+              width: '95%',
+              alignSelf: 'center',
+              marginTop: 10,
+              borderRadius: 8,
+              padding: 10,
+              backgroundColor: theme?.background,
+            }}
           >
-            {item?.code}
-          </SyntaxHighlighter>
+            <Text
+              style={{
+                fontFamily: Fonts?.openSansRegular,
+                fontSize: 14,
+                color: theme?.textColor,
+              }}
+            >
+              {item?.code}
+            </Text>
+          </View>
         ) : null}
 
         <Pressable
@@ -502,23 +536,36 @@ const MCQ = props => {
 
   useEffect(() => {
     const fetchMCQData = async () => {
+      setIsLoading(true);
       let updatedArr = [];
       const response = await getMethod(Constants?.urls?.mcq_sem1_01);
+      if (response?.status === 200 && Array.isArray(response?.data)) {
+        updatedArr = response?.data?.map((val, index) => ({
+          ...val,
+          id: index,
+          selected: '',
+        }));
+        setMCQData(updatedArr);
 
-      updatedArr = response?.data?.map(val => ({ ...val, selected: '' }));
-      setMCQData(updatedArr);
+        if (updatedArr.length > 0) {
+          setQuestion({
+            id: 0,
+            question: updatedArr[0]?.question,
+            A: updatedArr[0]?.A,
+            B: updatedArr[0]?.B,
+            C: updatedArr[0]?.C,
+            D: updatedArr[0]?.D,
+            code: updatedArr[0]?.code,
+            answer: updatedArr[0]?.answer,
+            selected: '',
+          });
+          setStartIndex(0);
+        }
+      } else {
+        setMCQData([]);
+      }
 
-      setQuestion({
-        id: updatedArr[startIndex]?.id,
-        question: updatedArr[startIndex]?.question,
-        A: updatedArr[startIndex]?.A,
-        B: updatedArr[startIndex]?.B,
-        C: updatedArr[startIndex]?.C,
-        D: updatedArr[startIndex]?.D,
-        code: updatedArr[startIndex]?.code,
-        answer: updatedArr[startIndex]?.answer,
-        selected: '',
-      });
+      setIsLoading(false);
     };
 
     fetchMCQData();
@@ -625,7 +672,20 @@ const MCQ = props => {
         </Text>
       </View> */}
 
-      {RenderMCQ(question, startIndex)}
+      {isLoading ? (
+        <View
+          style={{
+            flex: 1,
+            justifyContent: 'center',
+            alignItems: 'center',
+            marginTop: 20,
+          }}
+        >
+          <ActivityIndicator size="large" color={Colors.PRIMARY} />
+        </View>
+      ) : (
+        RenderMCQ(question, startIndex)
+      )}
 
       <Modal animationType="fade" transparent={true} visible={testComplete}>
         <TestCompleteModal />

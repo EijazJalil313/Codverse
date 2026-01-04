@@ -62,7 +62,14 @@ const Header = props => {
         </TouchableOpacity>
       ) : null}
 
-      <Text style={styles?.textStyle}>{props?.title}</Text>
+      <Text
+        style={[
+          styles?.textStyle,
+          props?.largeTitle ? styles?.largeTitle : null,
+        ]}
+      >
+        {props?.title}
+      </Text>
 
       {props?.compilerOptions === true ? (
         <TouchableOpacity

@@ -2,7 +2,7 @@ import React, { useCallback } from 'react';
 import { View, Text, TouchableOpacity, Image, ScrollView } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import { Icons } from '../../CommonComponents';
-import { Constants } from '../../Utils';
+import { Constants, Colors } from '../../Utils';
 import styles from './styles';
 import { RowContainer } from '../../CommonComponents';
 import { useTheme } from '@react-navigation/native';
@@ -37,33 +37,46 @@ const Menubar = props => {
       >
         <Icons fill={theme?.imageFill} width={20} height={20} name={'close'} />
       </TouchableOpacity>
-
-      <Image
-        style={styles?.iconImageStyle}
-        source={require('../../Assets/Images/logo.png')}
-      />
-
-      <Text
-        style={[
-          styles?.byText,
-          {
-            color: theme?.textColor,
-          },
-        ]}
-      >
-        {Constants?.byTechNark}
-      </Text>
-
-      <Text
-        style={[
-          styles?.versionText,
-          {
-            color: theme?.textColor,
-          },
-        ]}
-      >
-        v{Constants?.appVersion}
-      </Text>
+      <View style={styles?.drawerHeaderContainer}>
+        <View style={styles?.drawerIconWrapper}>
+          <Image
+            style={styles?.drawerIcon}
+            source={require('../../Assets/Images/image.png')}
+          />
+        </View>
+        <View style={styles?.drawerTitleContainer}>
+          <Text
+            style={[
+              styles?.drawerAppName,
+              {
+                color: theme?.textColor,
+              },
+            ]}
+          >
+            CodeVerse
+          </Text>
+          <Text
+            style={[
+              styles?.drawerTagline,
+              {
+                color: theme?.lightTextColor || theme?.textColor,
+              },
+            ]}
+          >
+            Learn. Build. Launch.
+          </Text>
+          <Text
+            style={[
+              styles?.versionText,
+              {
+                color: theme?.lightTextColor || theme?.textColor,
+              },
+            ]}
+          >
+            v{Constants?.appVersion}
+          </Text>
+        </View>
+      </View>
 
       <ScrollView>
         <View
@@ -223,6 +236,15 @@ const Menubar = props => {
             image="policy"
             titleText={Constants?.privacyPolicy}
             buttonText="Privacy"
+          />
+
+          <View style={styles?.dividerLine} />
+
+          <RowContainer
+            navigationProp={navigation}
+            image="bug"
+            titleText={Constants?.githubRepo}
+            buttonText="GitHub"
           />
         </View>
       </ScrollView>

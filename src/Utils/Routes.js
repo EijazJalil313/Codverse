@@ -23,6 +23,9 @@ import {
   EbookPreview,
   Semester6,
   SupportUs,
+  LanguageQA,
+  RatingScreen,
+  Notes,
 } from '../Components/index';
 import { Colors, Constants } from './';
 import Fonts from './Fonts';
@@ -53,67 +56,82 @@ function DrawerRoutes() {
       <Drawer.Screen
         name="Home"
         component={Home}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="CodeView"
         component={CodeView}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="Compiler"
         component={Compiler}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="Memes"
         component={Memes}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="Blog"
         component={Blog}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="ContentView"
         component={ContentView}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="Interview"
         component={Interview}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="Sem"
         component={Sem}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="MCQ"
         component={MCQ}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="Ebooks"
         component={Ebooks}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="EbookPreview"
         component={EbookPreview}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="Semester6"
         component={Semester6}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
       />
       <Drawer.Screen
         name="SupportUs"
         component={SupportUs}
-        options={{ headerShown: false, swipeEnabled: false }}
+        options={{ headerShown: false }}
+      />
+      <Drawer.Screen
+        name="RatingScreen"
+        component={RatingScreen}
+        options={{ headerShown: false }}
+      />
+      <Drawer.Screen
+        name="Notes"
+        component={Notes}
+        options={{ headerShown: false }}
+      />
+      <Drawer.Screen
+        name="LanguageQA"
+        component={LanguageQA}
+        options={{ headerShown: false }}
       />
     </Drawer.Navigator>
   );
@@ -250,6 +268,11 @@ export default function App() {
           <Stack.Screen
             name="EbookPreview"
             component={EbookPreview}
+            options={{ headerShown: false }}
+          />
+          <Stack.Screen
+            name="LanguageQA"
+            component={LanguageQA}
             options={{ headerShown: false }}
           />
         </Stack.Navigator>

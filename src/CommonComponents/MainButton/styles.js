@@ -5,17 +5,16 @@ import Fonts from "../../Utils/Fonts";
 const styles = StyleSheet.create({
   buttonTouch: {
     backgroundColor: Colors?.PRIMARY,
-    paddingVertical: 5,
     alignItems: "center",
     alignSelf: "center",
     marginVertical: 10,
-    borderRadius: 5,
-    paddingVertical: 10,
+    borderRadius: 24,
+    paddingVertical: 12,
     flexDirection: "row",
     justifyContent: "center",
   },
   titleStyle: {
-    fontSize: 16,
+    fontSize: 14,
     color: Colors?.WHITE,
     textAlign: "center",
     fontFamily: Fonts?.openSansBold,

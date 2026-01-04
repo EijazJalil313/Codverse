@@ -9,7 +9,7 @@ import {
   Linking,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Loader, Header } from '../../CommonComponents/index';
+import { Header } from '../../CommonComponents/index';
 import { useTheme } from '@react-navigation/native';
 import { Colors, Fonts, Constants } from '../../Utils/index';
 import getMethod from '../../api/getAPI';
@@ -33,7 +33,22 @@ const Semester6 = props => {
     setLoader(true);
     const response = await getMethod(Constants?.urls?.projectsList);
     if (response?.status === 200) {
-      setProjectsList(response?.data);
+      const remoteProjects = Array.isArray(response?.data)
+        ? response?.data
+        : [];
+
+      const codeVerseProject = {
+        name: 'CodeVerse',
+        link: Constants?.urls?.githubRepo,
+        tech: {
+          languages: 'JavaScript, JSX',
+          framework: 'React Native',
+        },
+        desc:
+          'CodeVerse is a React Native learning companion app with notes, code, MCQs, memes, and more — built and maintained by Eijaz.',
+      };
+
+      setProjectsList([codeVerseProject, ...remoteProjects]);
       setLoader(false);
     } else {
       setLoader(false);
@@ -113,7 +128,6 @@ const Semester6 = props => {
         backgroundColor: theme?.fgColor,
       }}
     >
-      <Loader loader={loader} />
       <Header
         navigationProp={props?.navigation}
         back={true}
@@ -129,10 +143,10 @@ const Semester6 = props => {
             },
           ]}
         >
-          During the 6th semester, BCA students are required to develop
-          individual projects. {'\n\n'}To inspire your creativity, consider
-          exploring these open-source React Native projects as potential choices
-          for your 6th-semester BCA project.
+          During the 6th semester, students are required to develop individual
+          projects. {'\n\n'}To inspire your creativity, consider exploring
+          these open-source React Native projects as potential choices for your
+          final-semester project.
         </Text>
       </View>
 
@@ -140,6 +154,21 @@ const Semester6 = props => {
         <FlatList
           data={projectsList}
           renderItem={({ item, index }) => RenderProjects(item, index)}
+          ListEmptyComponent={() =>
+            loader ? (
+              <View style={{ marginTop: 40 }}>
+                <Text
+                  style={{
+                    textAlign: 'center',
+                    marginBottom: 8,
+                    color: theme?.lightTextColor,
+                  }}
+                >
+                  Loading curated projects for you...
+                </Text>
+              </View>
+            ) : null
+          }
         />
       </View>
     </SafeAreaView>

@@ -4,11 +4,14 @@ import Fonts from "../../Utils/Fonts";
 
 const styles = StyleSheet.create({
   textStyle: {
-    fontSize: 18,
+    fontSize: 20,
     color: Colors?.WHITE,
     textAlign: "center",
     // textTransform: 'uppercase',
-    fontFamily: Fonts?.openSansBold,
+    fontFamily: Fonts?.poppinsBold,
+  },
+  largeTitle: {
+    fontSize: 24,
   },
   mainContainer: {
     alignItems: "center",

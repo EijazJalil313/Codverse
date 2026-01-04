@@ -19,6 +19,9 @@ const Ebooks = React.lazy(() => import('./Ebooks/Ebooks'));
 const EbookPreview = React.lazy(() => import('./Ebooks/EbookPreview'));
 const Semester6 = React.lazy(() => import('./Sem/Semester6'));
 const SupportUs = React.lazy(() => import('./SupportUs/SupportUs'));
+const LanguageQA = React.lazy(() => import('./LanguageQA/LanguageQA'));
+const RatingScreen = React.lazy(() => import('./Rating/RatingScreen'));
+const Notes = React.lazy(() => import('./Notes/Notes'));
 
 export {
   Home,
@@ -37,4 +40,7 @@ export {
   EbookPreview,
   Semester6,
   SupportUs,
+  LanguageQA,
+  RatingScreen,
+  Notes,
 };

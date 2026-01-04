@@ -193,6 +193,51 @@ const styles = StyleSheet.create({
     height: 200,
     alignSelf: "center",
   },
+  dailyChallengeCard: {
+    width: '92%',
+    alignSelf: 'center',
+    borderRadius: 16,
+    paddingVertical: 14,
+    paddingHorizontal: 14,
+    marginTop: 16,
+    backgroundColor: Colors?.VERYLIGHTGREY,
+  },
+  dailyTitle: {
+    fontFamily: Fonts?.poppinsBold,
+    fontSize: 16,
+    marginBottom: 4,
+  },
+  dailySubtitle: {
+    fontFamily: Fonts?.poppinsRegular,
+    fontSize: 13,
+    marginBottom: 8,
+  },
+  dailyText: {
+    fontFamily: Fonts?.poppinsRegular,
+    fontSize: 13,
+  },
+  fabButton: {
+    position: 'absolute',
+    right: 24,
+    bottom: 30,
+    backgroundColor: Colors?.PRIMARY,
+    borderRadius: 28,
+    paddingHorizontal: 18,
+    paddingVertical: 10,
+    flexDirection: 'row',
+    alignItems: 'center',
+    shadowColor: '#000',
+    shadowOffset: { width: 0, height: 2 },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 6,
+  },
+  fabText: {
+    color: Colors?.WHITEONE,
+    fontFamily: Fonts?.poppinsMedium,
+    fontSize: 13,
+    marginLeft: 6,
+  },
 });
 
 export default styles;

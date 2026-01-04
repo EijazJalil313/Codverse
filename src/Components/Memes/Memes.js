@@ -1,13 +1,13 @@
 import React, { useState, useEffect } from 'react';
-import { Alert, ToastAndroid, Linking, View, Modal, Image } from 'react-native';
+import { Alert, ToastAndroid, Linking, View, Modal, Image, ActivityIndicator, FlatList } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 // import RNFetchBlob from 'rn-fetch-blob';
 import getMethod from '../../api/getAPI';
 // import Swiper from 'react-native-deck-swiper';
 // import { check, PERMISSIONS, RESULTS, request } from 'react-native-permissions';
 import { CameraRoll } from '@react-native-camera-roll/camera-roll';
-import { Header, Loader, TimeoutModal } from '../../CommonComponents';
-import { Constants } from '../../Utils';
+import { Header, TimeoutModal } from '../../CommonComponents';
+import { Constants, Colors } from '../../Utils';
 import { useIsFocused } from '@react-navigation/native';
 import MemesSwiper from './MemesSwiper';
 import AsyncStorage from '@react-native-async-storage/async-storage';
@@ -113,7 +113,7 @@ const Memes = props => {
     //       let base64Str = res.base64();
     //       let options = {
     //         url: `data:image/jpeg;base64,${base64Str}`,
-    //         message: `Check this out, I found it on BCA - Course Programming.\n${Constants?.urls?.googlePlayBCA}`,
+    //         message: `Check this out, I found it on CodeVerse!`,
     //       };
     //       // Share.open(options)
     //       //   .then(r => {
@@ -232,8 +232,6 @@ const Memes = props => {
         backgroundColor: theme?.fgColor,
       }}
     >
-      <Loader loader={loader} />
-
       <Header
         navigationProp={props?.navigation}
         back={true}
@@ -242,8 +240,7 @@ const Memes = props => {
       />
       <View
         style={{
-          justifyContent: 'center',
-          // top: "30%",
+          flex: 1,
         }}
       >
         {/* <Swiper
@@ -266,6 +263,43 @@ const Memes = props => {
             AsyncStorage?.setItem('SwipeDone', 'true');
           }}
         /> */}
+
+        {loader && !memesData.length ? (
+          <ActivityIndicator
+            size="large"
+            color={Colors.PRIMARY}
+            style={{ marginTop: 40 }}
+          />
+        ) : null}
+
+        {!loader && memesData.length > 0 ? (
+          <FlatList
+            data={memesData}
+            keyExtractor={(_, index) => `meme-${index}`}
+            contentContainerStyle={{
+              paddingVertical: 16,
+              paddingBottom: 80,
+            }}
+            renderItem={({ item }) => (
+              <View
+                style={{
+                  marginHorizontal: 16,
+                  marginBottom: 16,
+                  borderRadius: 12,
+                  backgroundColor: theme?.background,
+                  padding: 12,
+                  alignItems: 'center',
+                }}
+              >
+                <Image
+                  resizeMode="contain"
+                  style={{ width: '100%', height: 280, borderRadius: 8 }}
+                  source={{ uri: item?.meme }}
+                />
+              </View>
+            )}
+          />
+        ) : null}
       </View>
 
       {swipeGif === true ? (

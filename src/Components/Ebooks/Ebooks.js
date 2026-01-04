@@ -5,9 +5,10 @@ import {
   StyleSheet,
   ScrollView,
   Pressable,
+  ActivityIndicator,
 } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
-import { Header, Loader } from '../../CommonComponents';
+import { Header } from '../../CommonComponents';
 import { Constants, Fonts, Colors } from '../../Utils';
 import { useTheme } from '@react-navigation/native';
 import { getMethod } from '../../api/api';
@@ -17,7 +18,7 @@ import { CommonStyles } from '../../CommonComponents';
 
 const Ebooks = props => {
   const theme = useTheme()?.colors;
-  const [loader, setLoader] = useState(true);
+  const [loader, setLoader] = useState(false);
   const [ebooksData, setEbooksData] = useState({
     c: [],
     cpp: [],
@@ -48,14 +49,18 @@ const Ebooks = props => {
 
   useEffect(() => {
     const fetchBooksData = async () => {
-      const response = await getMethod(Constants?.urls?.ebooksURL);
-      setEbooksData({
-        c: response?.data?.C,
-        cpp: response?.data?.Cpp,
-        java: response?.data?.Java,
-        sql: response?.data?.SQL,
-      });
-      setLoader(false);
+      try {
+        setLoader(true);
+        const response = await getMethod(Constants?.urls?.ebooksURL);
+        setEbooksData({
+          c: response?.data?.C,
+          cpp: response?.data?.Cpp,
+          java: response?.data?.Java,
+          sql: response?.data?.SQL,
+        });
+      } finally {
+        setLoader(false);
+      }
     };
 
     fetchBooksData();
@@ -65,7 +70,6 @@ const Ebooks = props => {
     <SafeAreaView
       style={{ width: '100%', height: '100%', backgroundColor: theme?.fgColor }}
     >
-      <Loader loader={loader} />
       <Header
         navigationProp={props?.navigation}
         back={true}
@@ -96,6 +100,15 @@ const Ebooks = props => {
               backgroundColor: theme?.background,
             },
           ]}
+          ListEmptyComponent={() =>
+            loader ? (
+              <ActivityIndicator
+                size="large"
+                color={Colors.PRIMARY}
+                style={{ marginTop: 40 }}
+              />
+            ) : null
+          }
         />
 
         <FlatList

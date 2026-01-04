@@ -1,8 +1,8 @@
 import React, { useState, useEffect } from 'react';
-import { Text, FlatList, Modal } from 'react-native';
+import { Text, FlatList, Modal, ActivityIndicator } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 import styles from '../ListView/styles';
-import { Header, Loader, TimeoutModal } from '../../CommonComponents';
+import { Header, TimeoutModal } from '../../CommonComponents';
 import { Colors, Constants } from '../../Utils';
 import getMethod from '../../api/getAPI';
 import InterviewFlatList from './InterviewFlatlist';
@@ -73,7 +73,6 @@ const Interview = props => {
         backgroundColor: theme?.fgColor,
       }}
     >
-      <Loader loader={loader} />
       <Header
         navigationProp={props?.navigation}
         back={true}
@@ -96,6 +95,15 @@ const Interview = props => {
         contentContainerStyle={{ paddingBottom: 80 }}
         initialNumToRender={5}
         maxToRenderPerBatch={5}
+        ListEmptyComponent={() =>
+          loader ? (
+            <ActivityIndicator
+              size="large"
+              color={Colors.PRIMARY}
+              style={{ marginTop: 40 }}
+            />
+          ) : null
+        }
         ListHeaderComponent={() => (
           <Text
             style={[

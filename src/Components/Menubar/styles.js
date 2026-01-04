@@ -8,6 +8,41 @@ const styles = StyleSheet.create({
     borderBottomLeftRadius: 20,
     borderTopLeftRadius: 20,
   },
+  drawerHeaderContainer: {
+    flexDirection: "row",
+    alignItems: "center",
+    paddingHorizontal: 20,
+    paddingTop: 40,
+    paddingBottom: 20,
+  },
+  drawerIconWrapper: {
+    width: 64,
+    height: 64,
+    borderRadius: 32,
+    backgroundColor: Colors?.THEMEDARKBLACK,
+    alignItems: "center",
+    justifyContent: "center",
+    borderWidth: 1,
+    borderColor: Colors?.PRIMARY,
+  },
+  drawerIcon: {
+    width: 40,
+    height: 40,
+    resizeMode: "contain",
+  },
+  drawerTitleContainer: {
+    marginLeft: 16,
+  },
+  drawerAppName: {
+    fontFamily: Fonts?.poppinsBold,
+    fontSize: 18,
+    color: Colors?.WHITE,
+  },
+  drawerTagline: {
+    fontFamily: Fonts?.poppinsRegular,
+    fontSize: 12,
+    color: Colors?.WHITEONE,
+  },
   viewContainer: {
     width: "90%",
     alignSelf: "center",

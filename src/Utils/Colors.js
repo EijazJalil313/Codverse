@@ -5,10 +5,10 @@ const Colors = {
   LIGHTGREY: "#BEBEBE",
   VERYLIGHTGREY: "#eeeeee",
   DARKGREY: "#767577",
-  THEMEBLACK: "#3d3d3f", //"#323233",
-  THEMEDARKBLACK: "#313133", //"#3c3f41",
+  THEMEBLACK: "#3d3d3f", // deep navy for dark surfaces
+  THEMEDARKBLACK: "#313133", // splash / dark background
   THEMEWHITE: "#f7f7f7",
-  CHARACTERBG: "#F0ECE3",
+  CHARACTERBG: "#1E293B",
   DARKGREEN: "#2a9d8f",
   LIGHTBLUE: "#219ebc",
   PURPLE: "#918ef4",
@@ -24,7 +24,7 @@ const Colors = {
   GREY: "#b8bedd",
   LIGHTESTGREY: "#747474",
   RED: "#E24332",
-  BLUE: "#3a86ff",
+  BLUE: "#38BDF8",
   BRIGHTRED: "#ef233c",
   darkPurple: "#6966fb",
   lightGreen: "#a7c957",

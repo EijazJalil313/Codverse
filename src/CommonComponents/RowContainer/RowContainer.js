@@ -22,14 +22,31 @@ const RowContainer = props => {
     //   button: val,
     // });
 
-    if (val === 'YouTube') {
-      Linking.openURL(Constants?.urls?.youtube);
+    const languageMap = {
+      'C#': 'csharp',
+      CSS: 'css',
+      HTML: 'html',
+      JavaScript: 'javascript',
+      R: 'r',
+      Python: 'python',
+    };
+
+    const languageKey = languageMap[val];
+
+    if (languageKey) {
+      props?.navigationProp?.navigate('LanguageQA', {
+        languageKey,
+      });
+    } else if (val === 'YouTube') {
+      Linking.openURL(Constants?.urls?.githubRepo);
     } else if (val === 'Facebook') {
       Linking.openURL(Constants?.urls?.facebook);
     } else if (val === 'Twitter') {
-      Linking.openURL(Constants?.urls?.twitter);
+      Linking.openURL(Constants?.urls?.githubRepo);
     } else if (val === 'Privacy') {
       Linking.openURL(Constants?.urls?.privacy);
+    } else if (val === 'GitHub') {
+      Linking.openURL(Constants?.urls?.githubProfile);
     } else if (val === 'Home') {
       props?.navigationProp?.navigate('Home');
     } else if (val === 'Report') {
@@ -41,21 +58,7 @@ const RowContainer = props => {
         `mailto:${Constants?.urls?.mail}?subject=Suggestions - ${Constants?.appName}`,
       );
     } else if (val === 'Play') {
-      Linking.openURL(Constants?.urls?.googlePlay);
-    } else if (val === 'C#') {
-      Linking.openURL(Constants?.urls?.csharp);
-    } else if (val === 'CSS') {
-      Linking.openURL(Constants?.urls?.css);
-    } else if (val === 'HTML') {
-      Linking.openURL(Constants?.urls?.html);
-    } else if (val === 'Java') {
-      Linking.openURL(Constants?.urls?.java);
-    } else if (val === 'JavaScript') {
-      Linking.openURL(Constants?.urls?.javaScript);
-    } else if (val === 'R') {
-      Linking.openURL(Constants?.urls?.r);
-    } else if (val === 'Python') {
-      Linking.openURL(Constants?.urls?.python);
+      props?.navigationProp?.navigate('RatingScreen');
     } else if (val === 'SQL') {
       Linking.openURL(Constants?.urls?.sql);
     } else if (val === 'ReactNative') {

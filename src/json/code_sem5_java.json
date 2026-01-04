@@ -2,13 +2,13 @@
     "data": [
         {
             "question": "Program to print your name on screen",
-            "code": "package mypackage; \n// Here mypackage is package name \n\npublic class myClass \n// Here myClass is class name \n{ \n public static void main(String args[]) \n { \n  System.out.println (\"BCA - Course Programming\"); \n } \n} ",
+            "code": "package mypackage; \n// Here mypackage is package name \n\npublic class myClass \n// Here myClass is class name \n{ \n public static void main(String args[]) \n { \n  System.out.println (\"CodeVerse\"); \n } \n} ",
             "url": "https://drive.google.com/uc?id=1DETMpb-KKFIsXZvMvoa1Rruw02YvPCX-",
             "compile": false
         },
         {
             "question": "Program to concatenate two strings",
-            "code": "package mypackage; \npublic class myClass \n{ \n public static void main(String args[]) \n { \n  System.out.println (\"BCA - Course Programming\" + \" by TechNark\"); \n  // Here + operator is used to concatenate strings \n } \n} ",
+            "code": "package mypackage; \npublic class myClass \n{ \n public static void main(String args[]) \n { \n  System.out.println (\"CodeVerse\" + \" by TechNark\"); \n  // Here + operator is used to concatenate strings \n } \n} ",
             "url": "https://drive.google.com/uc?id=1O51TDP7csn7phr4XoXCnNylxNarz3CV3",
             "compile": false
         },

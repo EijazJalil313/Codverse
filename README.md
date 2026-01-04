@@ -45,14 +45,18 @@ This project grows with the community. Whether you're fixing a typo or adding a 
 
 ### Contribution Areas
 
-| Area                        | Examples You Can Work On                                                             |
-| --------------------------- | ------------------------------------------------------------------------------------ |
-| **Code Improvements**       | Better logic, performance optimizations, removing unused code, fixing warnings       |
-| **Readability & Structure** | Refactoring, improving variable naming, adding useful comments, folder restructuring |
-| **Feature Enhancements**    | New screens, updated modules, compilers, semester-wise content, UI polish            |
-| **Bug Fixes**               | UI issues, crash fixes, navigation issues, broken links                              |
-| **Content Additions**       | Notes, interview prep, solved programs, documentation updates                        |
-| **Design & UX**             | Icons, spacing adjustments, accessibility improvements, dark mode refinements        |
+| Area                        | Examples You Can Work On                                                                                 |
+| --------------------------- | -------------------------------------------------------------------------------------------------------- |
+| **Code Improvements**       | Better logic, performance optimizations, removing unused code, fixing warnings                           |
+| **Readability & Structure** | Refactoring, improving variable naming, adding useful comments, folder restructuring                     |
+| **Feature Enhancements**    | New screens, updated modules, compilers, semester-wise content, UI polish                                |
+| **Bug Fixes**               | UI issues, crash fixes, navigation issues, broken links                                                  |
+| **Content Additions**       | Notes, interview prep, solved programs, documentation updates, Q&A for C#, CSS, HTML, JavaScript, R, Python |
+| **Design & UX**             | Icons, spacing adjustments, accessibility improvements, dark mode refinements                            |
+
+For example, you can:
+- Add new question-and-answer sets (MCQs or theory) for C#, CSS, HTML, JavaScript, R, and Python.
+- Improve or extend existing semester content and interview preparation material.
 
 ---
 

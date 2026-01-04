@@ -1,7 +1,7 @@
 const Constants = {
-  appName: 'BCA Course Programming',
+  appName: 'CodeVerse',
   appVersion: '10.88',
-  emailID: 'technarkonline@gmail.com',
+  emailID: 'eijazkhan9099@gmail.com',
   st: 'st',
   nd: 'nd',
   rd: 'rd',
@@ -15,7 +15,7 @@ const Constants = {
   code: 'Code',
   quiz: 'Quiz',
   developedIn: 'Developed with ❤️ in',
-  bharat: 'Bharat',
+  bharat: 'Pakistan',
   output: 'Output',
   socials: 'Connect with us on',
   facebook: 'Facebook',
@@ -59,9 +59,9 @@ const Constants = {
   appDev: 'App_💡 Development',
   appDevelopment: 'App Development',
   readMore: 'Read more',
-  githubRepo: 'GitHub Repository',
+  githubRepo: 'GitHub Profile',
   sharingMessage:
-    'Hey, check out this app! Get notes and codes of all semesters of BCA along with a handy compiler.',
+    'Hey, check out CodeVerse! Learn concepts, practice code, and use a handy compiler — all in one place.',
   ratingMessage:
     "Please, consider rating us on PlayStore, it's our motivation. 🙏",
   allowDownloadPermission: 'Allow permission to save memes to Photos',
@@ -84,13 +84,13 @@ const Constants = {
   javaProgram: 'All programs have been compiled using Eclipse IDE',
   startNow: 'Start Now',
   urls: {
-    githubRepo: 'https://github.com/DevVibhor/BCACourseProgramming',
+    githubRepo: 'https://github.com/EijazJalil313',
     googlePlayBCA:
       'https://play.google.com/store/apps/details?id=technark.bca_courprogramming',
     youtube: 'https://www.youtube.com/c/TechNarkChannel',
     facebook: 'https://www.facebook.com/TechNark',
     twitter: 'https://twitter.com/TechNarkOnline',
-    mail: 'technarkonline@gmail.com',
+    mail: 'eijazkhan9099@gmail.com',
     privacy:
       'https://docs.google.com/document/d/e/2PACX-1vSiCkOxsG43XUIMTjV9O8aQ4AsBCeIZyKx9dqxmd1hqQ-ldiFV5-DMOO-KKKDbn0J4rfQBZ5Tah9u1U/pub',
     csharp:

@@ -72,6 +72,8 @@ const Home = props => {
   const [reviewModal, setReviewModal] = useState(false);
   const [forcedUpdate, setForcedUpdate] = useState(false);
   const [updateData, setUpdateData] = useState([]);
+  const dailyChallengeText =
+    'Write a program that prints the sum of all numbers from 1 to N, where N is given by the user.';
 
   const onShare = async () => {
     try {
@@ -120,6 +122,8 @@ const Home = props => {
       props?.navigation?.navigate('Compiler', {
         title: 'Compiler',
       });
+    } else if (val === 'MCQ') {
+      props?.navigation?.navigate('MCQ');
     } else if (val === 'Memes') {
       props?.navigation?.navigate('Memes', {
         title: 'Memes',
@@ -133,13 +137,15 @@ const Home = props => {
         title: Constants?.careerGuidance,
       });
     } else if (val === 'RateUs') {
-      Linking.openURL(Constants?.urls?.googlePlayBCA);
+      props?.navigation?.navigate('RatingScreen');
     } else if (val === 'Share') {
       onShare();
     } else if (val === 'Ebooks') {
       props?.navigation?.navigate('Ebooks');
     } else if (val === 'Contribute') {
-      props?.navigation?.navigate('SupportUs');
+      Linking.openURL(Constants?.urls?.githubRepo);
+    } else if (val === 'Notes') {
+      props?.navigation?.navigate('Notes');
     }
   };
 
@@ -590,7 +596,7 @@ const Home = props => {
           />
         ) : null}
 
-        {item?.button ? (
+        {item?.button && item?.button?.toLowerCase() !== 'update now' ? (
           <MainButton
             buttonWidth={'50%'}
             title={item?.button}
@@ -721,8 +727,8 @@ const Home = props => {
 
   return (
     <SafeAreaView
-    // style={{ flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom }}
-    // edges={['right', 'left', 'bottom']}
+      style={{ flex: 1, paddingTop: insets.top, paddingBottom: insets.bottom }}
+      edges={['right', 'left', 'bottom']}
     >
       <Header
         navigationProp={props.navigation}
@@ -731,6 +737,7 @@ const Home = props => {
         bell={notifications?.length > 0 ? true : false}
         bellIconButton={() => bellIconButton()}
         newNotifications={newNotifications}
+        largeTitle={true}
       />
 
       <ScrollView
@@ -742,6 +749,64 @@ const Home = props => {
           },
         ]}
       >
+        <View
+          style={[
+            styles.dailyChallengeCard,
+            {
+              backgroundColor:
+                theme?.themeType === 'dark'
+                  ? Colors?.THEMEDARKBLACK
+                  : Colors?.VERYLIGHTGREY,
+            },
+          ]}
+        >
+          <Text
+            style={[
+              styles.dailyTitle,
+              {
+                color: theme?.textColor,
+              },
+            ]}
+          >
+            Daily Coding Challenge
+          </Text>
+          <Text
+            style={[
+              styles.dailySubtitle,
+              {
+                color: theme?.lightTextColor || theme?.textColor,
+              },
+            ]}
+          >
+            Stay sharp! Try solving this small problem today.
+          </Text>
+          <Text
+            style={[
+              styles.dailyText,
+              {
+                color: theme?.textColor,
+              },
+            ]}
+          >
+            {dailyChallengeText}
+          </Text>
+          <View style={{ // ✅ vertical center     // ✅ horizontal center
+  width: '100%',
+marginLeft:-65
+  }}>
+            <MainButton
+              title="Solve in Compiler"
+              buttonWidth={'60%'}
+              mainButtonPress={() =>
+                props?.navigation?.navigate('Compiler', {
+                  title: 'Daily Challenge',
+                  challenge: dailyChallengeText,
+              textAlign: 'center',
+                })
+              }
+            />
+          </View>
+        </View>
         {/* <LoadQuote /> */}
         {/* <View style={[styles?.quoteContainer, { width: ITEM_WIDTH }]}>
           <Text
@@ -775,11 +840,10 @@ const Home = props => {
 
         <View
           style={{
-            flexDirection: 'row',
-            flexWrap: 'wrap',
+            flexDirection: 'column',
+            alignItems: 'center',
             alignSelf: 'center',
-            width: '90%',
-            justifyContent: 'space-between',
+            width: '100%',
           }}
         >
           <Card
@@ -868,7 +932,21 @@ const Home = props => {
             }
           />
 
-          {/* <Card
+          <Card
+            onCardPress={() => handleCardClick('MCQ')}
+            newTitle={Constants?.mcq}
+            localImage={require('../../Assets/Images/brain.jpeg')}
+            side={'bottom'}
+            bgColors={Colors?.DARKBLUE}
+            bgColor={
+              theme?.themeType === 'dark'
+                ? Colors?.THEMEDARKBLACK
+                : Colors?.BROWN
+            }
+          />
+
+          {/*
+          <Card
             onCardPress={() => handleCardClick('Ebooks')}
             newTitle={Constants?.ebooks}
             localImage={require('../../Assets/Images/ebook_girl.png')}
@@ -881,6 +959,7 @@ const Home = props => {
                 : Colors?.DARKPURPLE
             }
           />
+          */}
 
           <Card
             onCardPress={() => handleCardClick('Memes')}
@@ -893,7 +972,7 @@ const Home = props => {
                 ? Colors?.THEMEDARKBLACK
                 : Colors?.BROWN
             }
-          /> */}
+          />
 
           <Card
             onCardPress={() => handleCardClick('Interview')}
@@ -973,6 +1052,19 @@ const Home = props => {
                 : Colors?.THEMEDARKBLACK
             }
           />
+
+          <Card
+            onCardPress={() => handleCardClick('Notes')}
+            newTitle="My Notes"
+            localImage={require('../../Assets/Images/ebook_girl.png')}
+            side={'bottom'}
+            bgColors={Colors?.LIGHTGREEN}
+            bgColor={
+              theme?.themeType === 'dark'
+                ? Colors?.THEMEDARKBLACK
+                : Colors?.BROWN
+            }
+          />
         </View>
 
         <View style={styles?.textContainer}>
@@ -1003,6 +1095,19 @@ const Home = props => {
         <View style={{ height: 50 }} />
       </ScrollView>
 
+      <TouchableOpacity
+        activeOpacity={0.9}
+        style={styles.fabButton}
+        onPress={() =>
+          props?.navigation?.navigate('Compiler', {
+            title: 'Quick Code Pad',
+          })
+        }
+      >
+        <Icons name="bulb" fill={Colors?.WHITEONE} width={18} height={18} />
+        <Text style={styles.fabText}>Solve challenge</Text>
+      </TouchableOpacity>
+
       <RBSheet
         ref={bottomSheetRef}
         height={screenHeight * 0.6}
@@ -1027,9 +1132,7 @@ const Home = props => {
         <NewsInformation />
       </RBSheet>
 
-      <Modal animationType="fade" transparent={true} visible={updateModal}>
-        <VersionUpdateModal />
-      </Modal>
+      {/* Update modal disabled intentionally */}
 
       <Modal animationType="fade" transparent={true} visible={reviewModal}>
         <RateReviewModal />
